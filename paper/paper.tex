@@ -286,7 +286,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur eget porta er
 
 
 \clearpage
-\newgeometry{top=0.85in,left=1in,right=1in,footskip=0.75in}
 \linenumbers
 
 % Use "Eq" instead of "Equation" for equation citations.
@@ -317,6 +316,7 @@ Nulla mi mi, venenatis sed ipsum varius, Table~\ref{table1} volutpat euismod dia
 
 % Place tables after the first paragraph in which they are cited.
 \begin{table}[!ht] 
+\begin{adjustwidth}{-1.75in}{0.5in}
 \centering
 \caption{\textbf{Table caption Nulla mi mi, venenatis sed ipsum varius, volutpat euismod diam.}}
 \begin{tabular}{|l+l|l|l|l|l|l|l|}
@@ -329,6 +329,7 @@ $cell1 row3$ & cell2 row 3 & cell3 row 3 & cell4 row 3 & cell5 row 3 & cell6 row
 \begin{flushleft} Table notes Phasellus venenatis, tortor nec vestibulum mattis, massa tortor interdum felis, nec pellentesque metus tortor nec nisl. Ut ornare mauris tellus, vel dapibus arcu suscipit sed.
 \end{flushleft}
 \label{table1}
+\end{adjustwidth}
 \end{table}
 
 \vspace*{-10pt}
