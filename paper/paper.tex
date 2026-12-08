@@ -97,6 +97,9 @@
 % ligatures disabled
 \usepackage[nopatch=eqnum]{microtype}
 \DisableLigatures[f]{encoding = *, family = * }
+\usepackage{lmodern}
+\usepackage{titlesec}
+\usepackage{enumitem}
 
 % color can be used to apply background shading to table cells only
 \usepackage[table]{xcolor}
@@ -131,6 +134,28 @@
 \setlength{\parindent}{0.5cm}
 \textwidth 5.25in
 \textheight 8.75in
+
+% Clear, understated hierarchy without changing the manuscript structure.
+\titleformat{\section}
+  {\sffamily\bfseries\Large}
+  {}
+  {0pt}
+  {}
+\titleformat{\subsection}
+  {\sffamily\bfseries\large}
+  {}
+  {0pt}
+  {}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\normalsize}
+  {}
+  {0pt}
+  {}
+\titlespacing*{\section}{0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{14pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+\setlist[itemize]{itemsep=2pt,topsep=4pt,leftmargin=*}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt,leftmargin=*}
 
 % Bold the 'Figure #' in the caption and separate it from the title/caption with a period
 % Captions will be left justified
@@ -175,12 +200,19 @@
 
 % Title must be 250 characters or less.
 \begin{flushleft}
-{\Large
-\textbf{Title of submission to PLOS journals} % Please use "sentence case" for title and headings (capitalize only the first word in a title (or heading), the first word in a subtitle (or subheading), and any proper nouns).
-}
+\begingroup
+\sffamily
+\fontsize{21}{25}\selectfont
+\bfseries
+Title of submission to PLOS journals % Please use "sentence case" for title and headings (capitalize only the first word in a title (or heading), the first word in a subtitle (or subheading), and any proper nouns).
+\par
+\endgroup
+\vspace{0.18in}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{0.12in}
 \newline
 % Insert author names, affiliations and corresponding author email (do not include titles, positions, or degrees).
-\\
+\noindent{\large\sffamily
 Name1 Surname\textsuperscript{1,2\Yinyang},
 Name2 Surname\textsuperscript{2\Yinyang},
 Name3 Surname\textsuperscript{2,3\textcurrency},
@@ -189,14 +221,16 @@ Name5 Surname\textsuperscript{2\ddag},
 Name6 Surname\textsuperscript{2\ddag},
 Name7 Surname\textsuperscript{1,2,3*},
 with the Lorem Ipsum Consortium\textsuperscript{\textpilcrow}
-\\
+\par}
+\vspace{0.12in}
 \bigskip
+\noindent{\sffamily\small
 \textbf{1} Affiliation Dept/Program/Center, Institution Name, City, State, Country
 \\
 \textbf{2} Affiliation Dept/Program/Center, Institution Name, City, State, Country
 \\
 \textbf{3} Affiliation Dept/Program/Center, Institution Name, City, State, Country
-\\
+\par}
 \bigskip
 
 % Insert additional author notes using the symbols described below. Insert symbol callouts after author names as necessary.
