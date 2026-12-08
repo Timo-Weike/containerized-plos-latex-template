@@ -603,11 +603,11 @@ FUNCTION {bbl.chapter}
 FUNCTION {bbl.techrep}
 { "Tech. Rep." }
 
-FUNCTION {bbl.mpaper}
-{ "Master's paper" }
+FUNCTION {bbl.mthesis}
+{ "Master's thesis" }
 
-FUNCTION {bbl.phdpaper}
-{ "Ph.D. paper" }
+FUNCTION {bbl.phdthesis}
+{ "Ph.D. thesis" }
 
 FUNCTION {bbl.first}
 { "1st" }
@@ -1411,7 +1411,7 @@ FUNCTION {format.chapter.pages}
 	    'skip$
 	  if$
 	}
-	FUNCTION {format.paper.type}
+	FUNCTION {format.thesis.type}
 	{ type duplicate$ empty$
 	    'pop$
 	    { swap$ pop$
@@ -1833,7 +1833,7 @@ FUNCTION {conference}
 FUNCTION {manual}
 {misc}
 
-FUNCTION {phdpaper}
+FUNCTION {phdthesis}
 { output.bibitem
   format.authors "author" output.check
   new.block
@@ -1849,8 +1849,8 @@ FUNCTION {phdpaper}
   fin.entry
 }
 
-FUNCTION {masterspaper}
-{phdpaper}
+FUNCTION {mastersthesis}
+{phdthesis}
 
 FUNCTION {proceedings}
 { output.bibitem
