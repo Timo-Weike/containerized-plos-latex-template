@@ -20,6 +20,21 @@ bash paper/setup.sh
 
 This installs Podman and PowerShell if needed. On macOS, it also initializes and starts the Podman machine.
 
+## Source files and PLOS submission
+
+The title, abstract, author summary, acknowledgments, and global document
+structure remain in `paper.tex`. Customize the main-body section sequence in
+`paper/sections/main-matter.tex` to match the paper; section text is in the
+referenced child files under `paper/sections/`. A normal build also generates
+`paper-submission.tex`, a flattened single-file version for PLOS submission.
+The flattened source is created with `latexpand`; use it instead of `paper.tex`
+when submitting the manuscript source to PLOS.
+
+For tables wider than the text column, use `ploswideTable` in the section file:
+pass the caption, table notes, and label as arguments, then put the table body
+in a regular `tabular` environment. The helper applies the template's bold
+caption, label, flush-left notes, width, and centering.
+
 ## Standalone build
 
 From the repository root on Windows:
@@ -46,8 +61,9 @@ Add `-Rebuild` to rebuild the container image before compiling, for example
 
 GitHub Actions also builds the PDF on pushes and pull requests that change files
 under `paper/`, and on manual workflow dispatch. Download the `paper-pdf`
-artifact from the workflow run to get the generated PDF. The workflow runs
-`paper/build.ps1` on Ubuntu, where Podman and PowerShell are preinstalled.
+artifact for the PDF and `paper-submission-source` artifact for the flattened
+PLOS submission file. The workflow runs `paper/build.ps1` on Ubuntu, where
+Podman and PowerShell are preinstalled.
 
 ## VS Code / LaTeX Workshop
 

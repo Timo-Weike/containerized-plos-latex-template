@@ -32,3 +32,11 @@ jobs:
           path: paper/paper.pdf
           if-no-files-found: error
           retention-days: 14
+
+      - name: Upload flattened PLOS source
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-submission-source
+          path: paper/paper-submission.tex
+          if-no-files-found: error
+          retention-days: 14
