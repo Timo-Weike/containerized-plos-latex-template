@@ -1,20 +1,28 @@
 # Creating the PDF
 
-The paper is built inside `blang/latex:ctanbasic` using Podman.
+The paper is built inside a custome container based on `docker.io/dockershelf/latex:extras-stable` using Podman.
 
 ## One-time setup
 
-From the repository root, open PowerShell and run:
+On Windows, from the repository root, run:
 
 ```powershell
-.\paper\setup.ps1
+.\paper\win-setup.ps1
 ```
 
-The script checks for Podman, installs it with `winget` when available, starts or initializes the Podman machine on Windows, and pulls the container image.
+The script checks for Podman, installs it with `winget` when available, and starts or initializes the Podman machine on Windows.
+
+On Ubuntu or Debian with Bash, or on macOS with Homebrew, run:
+
+```bash
+bash paper/setup.sh
+```
+
+This installs Podman and PowerShell if needed. On macOS, it also initializes and starts the Podman machine.
 
 ## Standalone build
 
-From the repository root, run:
+From the repository root on Windows:
 
 ```powershell
 .\paper\build.ps1
@@ -25,6 +33,21 @@ The resulting PDF is written to `paper/paper.pdf`. To remove generated auxiliary
 ```powershell
 .\paper\build.ps1 -Clean
 ```
+
+On Linux or macOS, use the Bash wrapper, which forwards options to `build.ps1`:
+
+```bash
+bash paper/build.sh
+bash paper/build.sh -Clean
+```
+
+Add `-Rebuild` to rebuild the container image before compiling, for example
+`bash paper/build.sh -Rebuild`.
+
+GitHub Actions also builds the PDF on pushes and pull requests that change files
+under `paper/`, and on manual workflow dispatch. Download the `paper-pdf`
+artifact from the workflow run to get the generated PDF. The workflow runs
+`paper/build.ps1` on Ubuntu, where Podman and PowerShell are preinstalled.
 
 ## VS Code / LaTeX Workshop
 
