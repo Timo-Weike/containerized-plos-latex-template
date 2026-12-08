@@ -1,0 +1,14 @@
+# Use pdflatex and produce a PDF
+$pdf_mode = 1;
+
+# All helper files (.aux, .log, .bbl, .blg, .out, ...) go into .aux/
+# The PDF stays in the project folder
+$aux_dir = '.aux';
+
+# Run BibTeX when needed (the PLOS template uses BibTeX, not biber)
+$bibtex_use = 1;
+
+# BibTeX must find plos2025.bst and the .bib file in the project folder.
+# The trailing ':' keeps the default search paths (Linux/container syntax).
+$ENV{'BSTINPUTS'} = '.:' . ($ENV{'BSTINPUTS'} // '');
+$ENV{'BIBINPUTS'} = '.:' . ($ENV{'BIBINPUTS'} // '');

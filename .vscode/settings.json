@@ -1,0 +1,26 @@
+{
+  "latex-workshop.latex.external.build.command": "powershell.exe",
+  "latex-workshop.latex.external.build.args": [
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "%WORKSPACE_FOLDER%/paper/build.ps1"
+  ],
+  "latex-workshop.latex.search.rootFiles.include": [
+    "paper/**/*.tex"
+  ],
+  "latex-workshop.latex.clean.method": "command",
+  "latex-workshop.latex.clean.command": "powershell.exe",
+  "latex-workshop.latex.clean.args": [
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "%WORKSPACE_FOLDER%/paper/build.ps1",
+    "-Clean"
+  ],
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  // "latex-workshop.view.pdf.viewer": "tab",
+  // "latex-workshop.latex.outDir": "%DIR%/build"
+}
